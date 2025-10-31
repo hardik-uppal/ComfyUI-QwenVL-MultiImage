@@ -1,0 +1,37 @@
+[project]
+name = "qwenvl-multiimage"
+description = "A powerful ComfyUI custom node that integrates Qwen2.5-VL and Qwen3-VL vision-language models with multi-image support. Process multiple images simultaneously with advanced AI capabilities for image understanding, comparison, and analysis."
+version = "1.0.0"
+license = {file = "LICENSE"} 
+# classifiers = [
+#     # For OS-independent nodes (works on all operating systems)
+#     "Operating System :: OS Independent",
+#
+#     # OR for OS-specific nodes, specify the supported systems:
+#     "Operating System :: Microsoft :: Windows",  # Windows specific
+#     "Operating System :: POSIX :: Linux",  # Linux specific
+#     "Operating System :: MacOS",  # macOS specific
+#
+#     # GPU Accelerator support. Pick the ones that are supported by your extension.
+#     "Environment :: GPU :: NVIDIA CUDA",    # NVIDIA CUDA support
+#     "Environment :: GPU :: AMD ROCm",       # AMD ROCm support
+#     "Environment :: GPU :: Intel Arc",      # Intel Arc support
+#     "Environment :: NPU :: Huawei Ascend",  # Huawei Ascend support
+#     "Environment :: GPU :: Apple Metal",    # Apple Metal support
+# ]
+
+dependencies = ["transformers>=4.45.0", "torch>=2.0.0", "torchvision>=0.15.0", "pillow>=10.0.0", "accelerate>=0.20.0", "bitsandbytes>=0.41.0", "qwen-vl-utils>=0.0.8", "sentencepiece>=0.1.99"]
+
+[project.urls]
+Repository = "https://github.com/hardik-uppal/ComfyUI-QwenVL-MultiImage"
+#  Used by Comfy Registry https://registry.comfy.org
+Documentation = "https://github.com/hardik-uppal/ComfyUI-QwenVL-MultiImage/wiki"
+"Bug Tracker" = "https://github.com/hardik-uppal/ComfyUI-QwenVL-MultiImage/issues"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "ComfyUI-QwenVL-MultiImage"
+Icon = ""
+includes = [] 
+# "requires-comfyui" = ">=1.0.0"  # ComfyUI version compatibility
+
