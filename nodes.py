@@ -74,7 +74,7 @@ def load_model(model_name: str, quantization: str, device: str = "auto"):
     Load Qwen VL model with specified quantization
     Returns (model, processor)
     """
-    from transformers import Qwen2VLForConditionalGeneration, AutoProcessor
+    from transformers import AutoProcessor, AutoModelForVision2Seq
     
     cache_key = f"{model_name}_{quantization}_{device}"
     
@@ -124,16 +124,20 @@ def load_model(model_name: str, quantization: str, device: str = "auto"):
         load_kwargs["torch_dtype"] = torch.float16
         load_kwargs["device_map"] = "auto"
     
-    # Load model
+    # Enable Flash Attention 2 if available (must be set before loading)
     try:
-        model = Qwen2VLForConditionalGeneration.from_pretrained(
+        import flash_attn
+        load_kwargs["attn_implementation"] = "flash_attention_2"
+        print("Flash Attention 2 enabled")
+    except ImportError:
+        print("Flash Attention 2 not available, using default attention")
+    
+    # Load model using AutoModelForVision2Seq to support both Qwen2-VL and Qwen3-VL
+    try:
+        model = AutoModelForVision2Seq.from_pretrained(
             model_name,
             **load_kwargs
         )
-        
-        # Enable flash attention if available
-        if hasattr(model.config, 'use_flash_attention_2'):
-            model.config.use_flash_attention_2 = True
         
     except Exception as e:
         print(f"Error loading model: {e}")
@@ -262,7 +266,7 @@ class QwenVL_MultiImage:
         inputs = inputs.to(model.device)
         
         # Generate
-        with torch.no_grad():
+        with torch.inference_mode():
             generated_ids = model.generate(
                 **inputs,
                 max_new_tokens=max_tokens,
@@ -450,7 +454,7 @@ class QwenVL_MultiImage_Advanced:
             gen_kwargs["top_k"] = top_k
         
         # Generate
-        with torch.no_grad():
+        with torch.inference_mode():
             generated_ids = model.generate(
                 **inputs,
                 **gen_kwargs
